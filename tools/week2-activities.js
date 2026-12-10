@@ -140,7 +140,7 @@
   function build(def) {
     const host = document.createElement('div');
     host.id = def.id;
-    host.style.cssText = 'display:block;width:100%;margin:24px 0';
+    host.style.cssText = 'display:block;width:100%;margin:16px 0';
 
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = `
@@ -343,7 +343,31 @@
       if (document.getElementById(def.id)) return;
 
       const spot = findMarker(def.marker);
-      if (spot) spot.replaceWith(build(def));
+      if (!spot) return;
+
+      const host = build(def);
+      spot.replaceWith(host);
+      closeGaps(host);
+    });
+  }
+
+  // Circle's editor often leaves blank paragraphs around a line of text.
+  // Hide the empty ones next to the activity so it sits close to the text.
+  function isBlank(element) {
+    if (!element || element.id === 'ca-w2-listening' || element.id === 'ca-w2-reading') return false;
+    if (element.textContent.trim() !== '') return false;
+    return !element.querySelector('img, video, iframe, svg, canvas, audio, input, button, textarea');
+  }
+
+  function closeGaps(host) {
+    ['previousElementSibling', 'nextElementSibling'].forEach(side => {
+      let neighbor = host[side];
+
+      while (isBlank(neighbor)) {
+        const following = neighbor[side];
+        neighbor.style.display = 'none';
+        neighbor = following;
+      }
     });
   }
 
