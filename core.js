@@ -10,9 +10,22 @@
   const BASE = script && script.src ? script.src.replace(/[^/]*$/, '') : '';
 
   const MANIFEST = {
-    // 'section:ID' loads a file on every lesson in that section
-    'section:1263534': { file: 'tools/week2-activities.js', adminOnly: true }
+    // 'section:ID' loads files on every lesson in that section.
+    // 'path:/address' loads files on that page (the course home, for example).
+    // A list of files is allowed. adminOnly keeps a file hidden from participants.
+    'section:1263534': [
+      { file: 'tools/week2-activities.js', adminOnly: true },
+      { file: 'tools/week-celebration.js', adminOnly: true }
+    ],
+    'section:1277330': { file: 'tools/week-celebration.js', adminOnly: true },
+    'path:/c/self-foundation': [
+      { file: 'tools/course-home-marks.js', adminOnly: true },
+      { file: 'tools/week-celebration.js', adminOnly: true }
+    ]
   };
+
+  // Change this number whenever you edit any file. It makes browsers fetch fresh copies.
+  const VERSION = '5';
 
   const jobs = [];
   const requested = new Set();
@@ -37,27 +50,31 @@
   }
 
   function loadForPath() {
-    const match = location.pathname.match(/\/sections\/(\d+)\/lessons\/(\d+)\/?$/);
-    if (!match) return;
+    const path = location.pathname.replace(/\/$/, '') || '/';
+    const match = path.match(/\/sections\/(\d+)\/lessons\/(\d+)$/);
 
-    [match[2], 'section:' + match[1]].forEach(key => {
-      const entry = MANIFEST[key];
+    const keys = ['path:' + path];
+    if (match) keys.push(match[2], 'section:' + match[1]);
 
-      if (!entry || requested.has(entry.file)) return;
+    keys.forEach(key => {
+      [].concat(MANIFEST[key] || []).forEach(entry => {
+        if (requested.has(entry.file)) return;
 
-      if (entry.adminOnly && !(window.circleUser && window.circleUser.isAdmin)) return;
+        if (entry.adminOnly && !(window.circleUser && window.circleUser.isAdmin)) return;
 
-      requested.add(entry.file);
+        requested.add(entry.file);
 
-      const tag = document.createElement('script');
-      tag.src = BASE + entry.file;
-      tag.async = true;
-      tag.onerror = () => console.warn('[CA] could not load ' + entry.file);
-      document.head.appendChild(tag);
+        const tag = document.createElement('script');
+        tag.src = BASE + entry.file + '?v=' + VERSION;
+        tag.async = true;
+        tag.onerror = () => console.warn('[CA] could not load ' + entry.file);
+        document.head.appendChild(tag);
+      });
     });
   }
 
   window.CAHub = {
+    version: VERSION,
     run,
     add(fn, test) {
       jobs.push({ fn, test, live: true });
