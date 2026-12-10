@@ -140,7 +140,7 @@
   function build(def) {
     const host = document.createElement('div');
     host.id = def.id;
-    host.style.cssText = 'display:block;width:100%;margin:16px 0';
+    host.style.cssText = 'display:block;width:100%;margin:12px 0;white-space:normal;line-height:normal';
 
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = `
@@ -181,6 +181,9 @@
         </main>
       </section>
     `;
+
+    // Remove stray line breaks between the shadow root's top-level nodes.
+    Array.from(root.childNodes).forEach(node => { if (node.nodeType === 3) node.remove(); });
 
     const $ = selector => root.querySelector(selector);
 
