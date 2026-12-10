@@ -25,6 +25,8 @@
           background: #E4E6E9;
           color: #2B0047;
           color-scheme: light;
+          white-space: normal;
+          letter-spacing: normal;
           font: 14px/1.5 Arial, sans-serif;
           padding: 20px;
           border-radius: 16px;
@@ -34,6 +36,7 @@
         .intro { color: #45414A; font-size: 13px; margin: 0 0 16px; }
         label { display: block; font-weight: 700; margin: 14px 0 6px; }
         textarea {
+          white-space: pre-wrap;
           width: 100%;
           min-height: 84px;
           resize: vertical;
