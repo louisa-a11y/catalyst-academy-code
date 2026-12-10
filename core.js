@@ -10,7 +10,6 @@
   const BASE = script && script.src ? script.src.replace(/[^/]*$/, '') : '';
 
   const MANIFEST = {
-    '5027959': { file: 'tools/week2-watch-notes.js', adminOnly: true },
     // 'section:ID' loads a file on every lesson in that section
     'section:1263534': { file: 'tools/week2-activities.js', adminOnly: true }
   };
