@@ -78,6 +78,22 @@
 
     window.addEventListener('popstate', run);
     document.addEventListener('circle:route-change', run);
+
+    // On a full page load, Circle can finish setting up the user a moment
+    // after the page appears, with no visible change to trigger a check.
+    // Keep checking for a few seconds, and again after each page change.
+    function keepChecking() {
+      let count = 0;
+      const timer = setInterval(() => {
+        run();
+        count += 1;
+        if (count >= 40) clearInterval(timer);
+      }, 400);
+    }
+
+    keepChecking();
+    document.addEventListener('circle:route-change', keepChecking);
+    window.addEventListener('popstate', keepChecking);
   }
 
   if (document.readyState === 'loading') {
