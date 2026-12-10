@@ -43,7 +43,7 @@
     {
       marker: '[[WEEK2_READING_COMPANION]]',
       id: 'ca-w2-reading',
-      color: '#14766E',
+      color: '#2B0047',
       eyebrow: 'Guided activity',
       title: 'From assumption to a better question',
       intro: 'Empathy means learning from people’s experiences and context rather than assuming we know what they feel or need. Practice the ideas from the reading.',
@@ -101,16 +101,16 @@
       border: 1px solid #DEDBE3; border-radius: 16px; overflow: hidden;
     }
     header { background: var(--brand); color: #FFFFFF; padding: 22px 26px; }
-    .eyebrow { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: #E3F6FC; }
+    .eyebrow { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: #FFB431; }
     h2 { margin: 6px 0 8px; font-size: 24px; line-height: 1.25; }
     .intro { margin: 0; }
     main { padding: 22px 26px; }
     .count { font-size: 13px; font-weight: 700; color: #45414A; }
     .track { height: 7px; margin: 8px 0 18px; background: #ECE9EF; border-radius: 4px; overflow: hidden; }
-    .fill { height: 100%; background: #0780A3; transition: width .25s; }
+    .fill { height: 100%; background: #FFB431; transition: width .25s; }
     h3 { margin: 0 0 12px; font-size: 18px; }
     h3:focus { outline: none; }
-    blockquote { margin: 0 0 14px; padding: 14px 16px; background: #F6F5F7; border-left: 4px solid #0780A3; font-weight: 600; }
+    blockquote { margin: 0 0 14px; padding: 14px 16px; background: #F6F5F7; border-left: 4px solid #FFB431; font-weight: 600; }
     .prompt { margin: 0 0 12px; font-weight: 700; }
     .choices { display: grid; gap: 10px; }
     button { font: inherit; cursor: pointer; }
@@ -121,8 +121,8 @@
     }
     .choice:hover { background: #F6F5F7; }
     .choice[aria-pressed="true"] { border: 2px solid var(--brand); background: #F3F0F7; padding: 11px 13px; }
-    .fb { margin: 14px 0 0; padding: 12px 14px; background: #EEF9FD; border: 1px solid #B9E6F1; border-radius: 10px; }
-    .primary { margin-top: 16px; padding: 11px 20px; border: 0; border-radius: 8px; background: var(--brand); color: #FFFFFF; font-weight: 700; }
+    .fb { margin: 14px 0 0; padding: 12px 14px; background: #FFF6E0; border: 1px solid #F2C16B; border-radius: 10px; }
+    .primary { margin-top: 16px; padding: 11px 20px; border: 0; border-radius: 8px; background: #FFB431; color: #2B0047; font-weight: 700; }
     .quiet { margin-top: 16px; padding: 10px 18px; border: 1px solid #BDB9C4; border-radius: 8px; background: #FFFFFF; color: #292333; font-weight: 700; }
     .draft p { margin: 0 0 8px; }
     textarea { width: 100%; min-height: 96px; padding: 10px; font: inherit; color: #292333; background: #FFFFFF; border: 1px solid #BDB9C4; border-radius: 8px; resize: vertical; white-space: pre-wrap; }
