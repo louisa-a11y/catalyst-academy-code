@@ -15,17 +15,17 @@
     // A list of files is allowed. adminOnly keeps a file hidden from participants.
     'section:1263534': [
       { file: 'tools/week2-activities.js', adminOnly: true },
-      { file: 'tools/week-celebration.js', adminOnly: true }
+      { file: 'tools/week-celebration.js' }
     ],
-    'section:1277330': { file: 'tools/week-celebration.js', adminOnly: true },
+    'section:1277330': { file: 'tools/week-celebration.js' },
     'path:/c/self-foundation': [
-      { file: 'tools/course-home-marks.js', adminOnly: true },
-      { file: 'tools/week-celebration.js', adminOnly: true }
+      { file: 'tools/course-home-marks.js' },
+      { file: 'tools/week-celebration.js' }
     ]
   };
 
   // Change this number whenever you edit any file. It makes browsers fetch fresh copies.
-  const VERSION = '5';
+  const VERSION = '8';
 
   const jobs = [];
   const requested = new Set();
