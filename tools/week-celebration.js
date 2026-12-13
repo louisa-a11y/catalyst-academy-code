@@ -177,7 +177,7 @@
       try { localStorage.setItem(key, 'yes'); } catch (error) {}
     }
 
-    const colors = ['#FFB431', '#FFFFFF', '#39BBA3', '#F17A43', '#C7A2EC'];
+    const colors = ['#FFB431', '#FFFFFF', '#E4E6E9', '#FAB81C', '#C7A2EC'];
 
     if (week.confettiOnly) {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
