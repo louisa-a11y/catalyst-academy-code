@@ -4,7 +4,7 @@
 
 (function () {
   if (window.__caCourseHome) return;
-  window.__caCourseHome = 'v1';
+  window.__caCourseHome = 'v3';
 
   const WEEK_SECTIONS = { '1': '1277330', '2': '1263534' };
   const COURSE_PATH = '/c/self-foundation';
@@ -38,13 +38,12 @@
       background: #300746;
       border-left: 5px solid #FFB431;
       border-radius: 12px;
-      padding: 24px;
+      padding: 28px 24px 24px;
       margin: 16px 0 24px;
       color: #FFFFFF;
       text-align: center;
     }
 
-    #ca-course-complete .ca-cc-icon { font-size: 36px; margin-bottom: 6px; }
 
     #ca-course-complete .ca-cc-title {
       color: #FFB431;
@@ -98,7 +97,9 @@
 
   document.head.appendChild(style);
 
-  const played = new Set();
+  // Confetti plays every time the card appears (each page load or return to this page).
+  // A 3-second pause stops it replaying when Circle quietly redraws the page.
+  let lastPlayed = 0;
 
   function visible(element) {
     return element.getClientRects().length > 0 &&
@@ -125,6 +126,9 @@
 
     if (!counted) return null;
 
+    // A collapsed week shows no lesson cards, so we cannot tell yet.
+    if (!block.querySelector('a[href*="/lessons/"]')) return null;
+
     const total = Number(counted[1]);
     const isLabel = element => /^\s*Complete\s*$/i.test(element.textContent);
 
@@ -148,9 +152,9 @@
 
     card.classList.add('ca-cc-play');
 
-    const colors = ['#FFB431', '#FFFFFF', '#39BBA3', '#F17A43', '#C7A2EC'];
+    const colors = ['#FFB431', '#FFFFFF', '#E4E6E9', '#FAB81C', '#C7A2EC'];
 
-    for (let i = 0; i < 45; i++) {
+    for (let i = 0; i < 60; i++) {
       const piece = document.createElement('span');
       piece.className = 'ca-cc-confetti';
       piece.setAttribute('aria-hidden', 'true');
@@ -186,8 +190,17 @@
 
     let done = 0;
 
+    // When Circle shows its own "Completed!" heading, the whole course is done.
+    // This lets us mark the weeks even while they are collapsed.
+    const courseDone = Array.from(
+      document.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]')
+    ).some(h => visible(h) && /^Completed!/.test(h.textContent.replace(/\uFE0F/g, '').trim()));
+
     weeks.forEach(week => {
-      const state = weekState(week);
+      let state = weekState(week);
+
+      if (state === null && courseDone) state = true;
+
       let pill = week.h.querySelector(':scope > .ca-week-done');
 
       if (state === true) {
@@ -219,12 +232,13 @@
       : typeof user?.name === 'string' ? user.name.trim().split(/\s+/)[0]
       : '';
 
+    const isNew = !card;
+
     if (!card) {
       card = document.createElement('div');
       card.id = 'ca-course-complete';
 
       card.innerHTML = `
-        <div class="ca-cc-icon" aria-hidden="true">🎉</div>
         <div class="ca-cc-title"></div>
         <div class="ca-cc-message">You've completed Self Foundation!</div>
         <div class="ca-cc-sub">Weeks 1 and 2 are done. You now have a clear starting point for your changemaker journey.</div>
@@ -238,20 +252,8 @@
 
     if (title.textContent !== greeting) title.textContent = greeting;
 
-    const key = 'ca-course-celebrated-self-foundation-' + (user?.publicUid || 'current-session');
-    let seen = played.has(key);
-
-    if (!seen && user?.publicUid) {
-      try { seen = localStorage.getItem(key) === 'yes'; } catch (error) {}
-    }
-
-    if (!seen) {
-      played.add(key);
-
-      if (user?.publicUid) {
-        try { localStorage.setItem(key, 'yes'); } catch (error) {}
-      }
-
+    if (isNew && Date.now() - lastPlayed > 3000) {
+      lastPlayed = Date.now();
       launchConfetti(card);
     }
   }
