@@ -14,9 +14,11 @@
     // 'path:/address' loads files on that page (the course home, for example).
     // A list of files is allowed. adminOnly keeps a file hidden from participants.
     'section:1263534': [
-      { file: 'tools/week2-activities.js', adminOnly: true },
+      { file: 'tools/week2-activities.js' },
       { file: 'tools/week-celebration.js' }
     ],
+    // Week 2 Deep Dive lesson only (lesson 5027971).
+    '5027971': { file: 'tools/week2-deep-dive.js' },
     'section:1277330': { file: 'tools/week-celebration.js' },
     'path:/c/self-foundation': [
       { file: 'tools/course-home-marks.js' },
@@ -25,7 +27,7 @@
   };
 
   // Change this number whenever you edit any file. It makes browsers fetch fresh copies.
-  const VERSION = '8';
+  const VERSION = '10';
 
   const jobs = [];
   const requested = new Set();
