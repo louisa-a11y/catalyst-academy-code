@@ -27,7 +27,7 @@
       reply: 'Good. Keep that in mind as you prepare the rest.' },
     { id: 'what', w: 'WHAT', c: '#F9B91A', type: 'text', min: 25, max: 300, ph: 'Describe the core issue you will explore…',
       ask: 'What core issue will you explore? Be specific: a sentence or two is perfect.',
-      reply: 'Got it. You’re there to understand it, not to fix it.' },
+      reply: 'Got it. Like the Asili team in Bukavu, you’re there to understand it, not to fix it.' },
     { id: 'wherewhen', w: 'WHERE & WHEN', c: '#EE7623', type: 'text', min: 12, max: 150, ph: 'Where and when will the interviews take place…',
       ask: 'Where and when will the interviews take place? Think about the location or context (in person, by phone) and the timeframe (after work, for example).',
       reply: 'Noted.' },
@@ -174,9 +174,11 @@
 
     function worksheetText() {
       return [
-        '1. FIELDWORK PREPARATION (5W1H)',
-        'Who: ' + state.who, 'What: ' + state.what, 'Where & When: ' + state.wherewhen, 'Why: ' + state.why
-      ].join('\n');
+        'FIELDWORK PREPARATION (5W1H)',
+        'Who: ' + state.who, 'What: ' + state.what, 'Where & When: ' + state.wherewhen, 'Why: ' + state.why,
+        '',
+        'ON INTERVIEW DAY'
+      ].concat(dayLines().map(l => '• ' + l)).join('\n');
     }
 
     function copyTo(btn, text, label) {
@@ -203,12 +205,12 @@
       add(dl2, STEPS[4], 'HABITS TO FOLLOW', dayLines().map(l => '• ' + l).join('\n'));
       const btns = document.createElement('div'); btns.className = 'btns';
       const mkb = (t, c) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.textContent = t; return b; };
-      const c1 = mkb('Copy for my worksheet', 'btn'), refl = mkb('I’ve done my interviews: write my comment', 'btn'), again = mkb('Start again', 'btn quiet');
+      const c1 = mkb('Copy my plan', 'btn'), refl = mkb('I’ve done my interviews: write my comment', 'btn'), again = mkb('Start again', 'btn quiet');
       btns.append(c1, refl, again);
-      const note = document.createElement('p'); note.className = 'note'; note.textContent = 'Nothing here is saved or submitted. Paste each answer into the matching row of Part 1 in your worksheet. Once your interviews are done, the second button helps you write the comment to share below the lesson.';
+      const note = document.createElement('p'); note.className = 'note'; note.textContent = 'Nothing here is saved or submitted. You’ll add this to your Final Output worksheet after the Compass Check, so for now paste your plan into a doc or your phone’s notes app, or write it down, and keep it with you for your interviews. After your interviews, the second button helps you write the comment to share below the lesson.';
       const how = document.createElement('p'); how.className = 'sub'; how.textContent = 'When is the “how” decided? After your interviews and synthesis (Parts 2 and 3), you’ll draft your Challenge or Opportunity Statement in Part 4: “How might we help [specific community/users] address [root challenge/need] so that [desired outcome/impact]?”';
       pb.append(dl1, sub, dl2, how, btns, note); card.append(ph, pb);
-      c1.addEventListener('click', () => copyTo(c1, worksheetText(), 'Copy for my worksheet'));
+      c1.addEventListener('click', () => copyTo(c1, worksheetText(), 'Copy my plan'));
       refl.addEventListener('click', () => { refl.disabled = true; beginReflection(); });
       again.addEventListener('click', start);
       log.style.height = 'min(640px, 80vh)'; log.appendChild(card); log.scrollTop = Math.max(0, card.offsetTop - 12);
@@ -236,13 +238,13 @@
       progress(flow.length); lock('');
       const prep = flow === STEPS;
       if (prep) planCard(); else commentCard();
-      comp.replaceChildren(); const p = document.createElement('p'); p.className = 'wait'; p.textContent = prep ? 'Preparation done. Use the buttons above, and come back after your interviews.' : 'All done. Copy your comment above, or start again.'; comp.appendChild(p);
+      comp.replaceChildren(); const p = document.createElement('p'); p.className = 'wait'; p.textContent = prep ? 'Preparation done. Copy your plan above before you leave, and come back after your interviews.' : 'All done. Copy your comment above, or start again.'; comp.appendChild(p);
     }
 
     function beginReflection() {
       session += 1; flow = REFLECT; state.surprise = ''; state.shaped = '';
       me('I’ve done my interviews'); progress(0); lock('Coach is typing…');
-      coach('Great. Two quick questions will turn your fieldwork into the comment you share below the lesson.', null, () => next(0));
+      coach('Great. Remember how the Asili team’s turning point came from what one woman told them? Two quick questions, about 5 minutes in all, will turn what you heard into the comment you share below the lesson.', null, () => next(0));
     }
 
     function next(i) {
@@ -314,12 +316,16 @@
     function start() {
       session += 1; flow = STEPS; Object.keys(state).forEach(k => delete state[k]); state.day = [];
       log.replaceChildren(); log.style.height = ''; progress(0); lock('Coach is typing…');
-      coach('Hi! This chat helps you complete Part 1 of your Final Output worksheet: Fieldwork Preparation (5W1H). We’ll cover who, what, where and when, and why, then a few habits for interview day. The “how” comes later, once you’ve done your interview notes and synthesis. After your interviews, come back for a short reflection that becomes your comment. Ready?', null, () => {
-        comp.replaceChildren();
-        const chips = document.createElement('div'); chips.className = 'chips';
-        const go = document.createElement('button'); go.type = 'button'; go.className = 'chip'; go.textContent = 'Let’s go';
-        go.addEventListener('click', () => { me('Let’s go'); next(0); });
-        chips.appendChild(go); comp.appendChild(chips);
+      coach('Hi! In the Asili case study, one woman’s story about never knowing what a prenatal visit would cost changed the whole design. Now it’s your turn to listen to your own community the same way.', null, () => {
+        coach('This chat helps you prepare your fieldwork with the 5W1H framework. It takes about 10 minutes, and what you write becomes Part 1 of your Final Output worksheet, which you’ll add after the Compass Check. We’ll cover who, what, where and when, and why, then a few habits for interview day. The “how” comes later, once you’ve done your interview notes and synthesis. After your interviews, come back for a 5-minute reflection that becomes your comment. Where are you right now?', null, () => {
+          comp.replaceChildren();
+          const chips = document.createElement('div'); chips.className = 'chips';
+          const go = document.createElement('button'); go.type = 'button'; go.className = 'chip'; go.textContent = 'I’m preparing for my interviews';
+          go.addEventListener('click', () => { me('I’m preparing for my interviews'); next(0); });
+          const back = document.createElement('button'); back.type = 'button'; back.className = 'chip'; back.textContent = 'I’ve done my interviews';
+          back.addEventListener('click', () => { beginReflection(); });
+          chips.append(go, back); comp.appendChild(chips);
+        });
       });
     }
 
