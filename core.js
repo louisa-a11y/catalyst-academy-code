@@ -15,6 +15,7 @@
     // A list of files is allowed. adminOnly keeps a file hidden from participants.
     'section:1263534': [
       { file: 'tools/week2-activities.js' },
+      { file: 'tools/week2-interview-planner.js' },
       { file: 'tools/week-celebration.js' }
     ],
     // Week 2 Deep Dive lesson only (lesson 5027971).
@@ -27,7 +28,7 @@
   };
 
   // Change this number whenever you edit any file. It makes browsers fetch fresh copies.
-  const VERSION = '10';
+  const VERSION = '12';
 
   const jobs = [];
   const requested = new Set();
